@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tgz
+
+# Pacote oficial da calculadora baixado localmente (nunca redistribuir)
+calculadora-oficial/
+*.zip
+
+# Material de referência local (clone do repositório oficial, JDK etc.)
+.oficial/
+
+# Resultados locais de testes de integração
+test/integracao/.saida/
+
+.DS_Store
+Thumbs.db
+.env
+.env.*
+test/tipos/*.gerado.ts

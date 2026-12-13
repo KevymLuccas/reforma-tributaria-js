@@ -1,0 +1,25 @@
+# Sobe a Calculadora de Tributos OFICIAL (pacote offline da Receita Federal) num
+# contêiner Java 25. Este projeto NÃO redistribui a calculadora nem publica imagem:
+#   1. npm run calculadora:baixar   (baixa o pacote oficial em ./calculadora-oficial)
+#   2. docker compose up -d         (ou: npm run calculadora:subir)
+#   3. API em http://localhost:8080/api  (Swagger: http://localhost:8080/api/swagger-ui.html)
+# O comando é o mesmo das instruções oficiais: java -Dspring.profiles.active=offline -jar api-regime-geral.jar
+services:
+  calculadora:
+    image: eclipse-temurin:25-jre
+    container_name: calculadora-rtc-oficial
+    working_dir: /calculadora
+    command: ["java", "-Dspring.profiles.active=offline", "-jar", "api-regime-geral.jar"]
+    volumes:
+      # O perfil offline abre ./calculadora/db/calculadora-pro.db em modo somente leitura.
+      - ./calculadora-oficial:/calculadora:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      # Só verifica se a porta 8080 aceita conexões (bash, sem depender de curl/wget na imagem).
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    restart: unless-stopped

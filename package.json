@@ -1,0 +1,81 @@
+{
+  "name": "reforma-tributaria-js",
+  "version": "0.1.0",
+  "description": "SDK TypeScript e CLI (não oficiais) para a Calculadora de Tributos oficial da Reforma Tributária do Consumo (CBS, IBS e IS) da Receita Federal. Zero dependências.",
+  "license": "MIT",
+  "author": "Kevym Luccas",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "reforma-tributaria": "./dist/esm/cli.js"
+  },
+  "files": [
+    "dist",
+    "openapi",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "gerar:tipos": "node scripts/gerar-tipos.mjs",
+    "gerar:exemplos-tipados": "node scripts/gerar-exemplos-tipados.mjs",
+    "typecheck": "node scripts/gerar-exemplos-tipados.mjs && tsc --noEmit -p tsconfig.json",
+    "build": "node scripts/limpar-dist.mjs && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/pos-build.mjs",
+    "smoke": "node scripts/smoke.cjs && node scripts/smoke.mjs",
+    "test": "vitest run --project unit",
+    "test:integracao": "vitest run --project integracao",
+    "verificar": "npm run typecheck && npm test && npm run build && npm run smoke",
+    "calculadora:baixar": "node scripts/baixar-calculadora-oficial.mjs",
+    "calculadora:subir": "docker compose up -d",
+    "calculadora:descer": "docker compose down"
+  },
+  "keywords": [
+    "reforma-tributaria",
+    "cbs",
+    "ibs",
+    "imposto-seletivo",
+    "receita-federal",
+    "calculadora",
+    "nfe",
+    "nfse",
+    "lc-214",
+    "typescript",
+    "sdk",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KevymLuccas/reforma-tributaria-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KevymLuccas/reforma-tributaria-js/issues"
+  },
+  "homepage": "https://github.com/KevymLuccas/reforma-tributaria-js#readme",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

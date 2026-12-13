@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Exemplos oficiais: preservar os bytes exatamente como no repositório da Receita Federal
+exemplos/oficiais/** -text
+openapi/*.json -text

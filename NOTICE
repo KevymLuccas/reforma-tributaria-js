@@ -1,0 +1,43 @@
+reforma-tributaria-js
+Copyright (c) 2026 Kevym Luccas. Licença MIT (ver LICENSE).
+
+Projeto NÃO oficial. Não é afiliado à Receita Federal do Brasil nem ao Serpro.
+
+Este projeto inclui material da Receita Federal do Brasil, obtido de
+https://github.com/ReceitaFederal/calculadora-rtc-regime-regular
+(tag 1.7.3, commit 354241487cc78173aa4836084b4a29c4da29d353):
+
+  - openapi/calculadora-rtc-regime-regular.json: contrato OpenAPI servido pela
+    calculadora oficial 1.7.3 (GET /api/api-docs), reformatado (indentação).
+  - openapi/versao.json: resposta de GET /api/calculadora/dados-abertos/versao.
+  - exemplos/oficiais/: entradas, saídas, XMLs e documentação de exemplos,
+    copiados byte a byte (ver exemplos/oficiais/LEIAME.md).
+  - src/gerado/openapi.ts: tipos gerados a partir do contrato acima.
+
+A calculadora oficial em si NÃO é redistribuída: o script
+scripts/baixar-calculadora-oficial.mjs baixa o pacote offline do endereço
+informado pelo endpoint oficial, na máquina de quem o executa.
+
+Licença do material da Receita Federal:
+
+MIT License
+
+Copyright (c) 2026 Receita Federal do Brasil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
