@@ -9,6 +9,8 @@
 
 SDK TypeScript e CLI para a **Calculadora de Tributos da Reforma Tributária do Consumo (CBS, IBS e IS)**, publicada em código aberto pela Receita Federal do Brasil.
 
+<p align="center"><img src="docs/terminal.png" alt="reforma-tributaria-js rodando no terminal" width="90%"></p>
+
 ## A reforma em 3 linhas
 
 1. A Lei Complementar nº 214/2025 institui o IBS (estados, DF e municípios), a CBS (União) e o Imposto Seletivo (IS), que vão tributar o consumo.
