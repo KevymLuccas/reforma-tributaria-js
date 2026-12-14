@@ -142,6 +142,22 @@ r.dados;                // ROCDomain, tipado
 
 O aviso `x-warning-dados-simulados` (códigos 1 a 6, conforme o OpenAPI oficial) indica que o cálculo usou alíquotas ou classificações **ainda não definidas em lei**, ou alíquotas informadas pelo usuário. Leve isso em conta antes de usar qualquer número.
 
+#### Guarde a versão junto com a nota
+
+Para conseguir explicar um valor numa revisão futura, grave junto com cada nota a versão da calculadora (`versaoApp`), a versão da base (`versaoDb`) e o aviso de dados simulados que vieram na resposta. Com a mesma entrada e as mesmas versões, o cálculo pode ser reproduzido depois.
+
+```ts
+const r = await rtc.requisitar('calcularTributos', { corpo });
+await salvarNaNota(idNota, {
+  calculadora: r.versaoApp,          // "1.7.3-a286b4b3"
+  base: r.versaoDb,                  // "V0074"
+  dadosSimulados: r.avisoDadosSimulados?.codigo ?? null,
+  entrada: corpo.toString('utf8'),
+});
+```
+
+`salvarNaNota` é só um exemplo: use a tabela ou o campo do seu próprio sistema.
+
 ### Observabilidade
 
 `POST /regime-geral` rejeita a operação inteira se um item estiver errado. A versão com observabilidade responde 200 e informa o `estadoItem` de cada item: `CALCULADO`, `CALCULO_SIMULADO`, `INCONSISTENCIA_ENTRADA`, `NAO_IMPLEMENTADO` ou `FALHA_TECNICA`.
